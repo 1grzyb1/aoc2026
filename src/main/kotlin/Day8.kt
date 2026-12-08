@@ -1,3 +1,6 @@
+import kotlin.math.ceil
+import kotlin.math.sqrt
+
 class Day8 : AocBase(8) {
 
     override fun part1(input: String): String {
@@ -6,26 +9,24 @@ class Day8 : AocBase(8) {
     }
 
     private fun solve(input: Input): String {
-        val extended = extendInput(input)
-        return extended.substring(input.pStart.toInt() - 1, input.pStart.toInt() + input.pLength - 1)
+        return (input.pStart - 1 until input.pStart + input.pLength - 1).map { findAt(input.seed, it) }.joinToString("")
+    }
+
+    fun findAt(seed: String, at: Long): Char {
+        var nextAt: Long = at
+        do {
+            val step = ceil((-1 + sqrt((1 + 8 * (nextAt - seed.length + 1)).toDouble())) / 2)
+            val stepEnd = seed.length + step * (step + 1) / 2 - 1
+
+            val searching = stepEnd.toLong() - nextAt
+            nextAt = (step + searching - 1).toLong()
+        } while (nextAt >= seed.length)
+        return seed[(nextAt).toInt()]
     }
 
     override fun part2(input: String): String {
         val input = Input.from(readLines(input))
         return solve(Input(input.seed, input.pStart + 100000000000000, input.pLength))
-    }
-
-    private fun extendInput(input: Input): String {
-        var res = input.seed
-        var i = 0
-        while (res.length < input.pLength + input.pStart) {
-//            println(res.length)
-            val toAdd = res.substring(i, 2 * i + 1).reversed()
-            println(toAdd)
-            res += toAdd
-            i++
-        }
-        return res
     }
 }
 
