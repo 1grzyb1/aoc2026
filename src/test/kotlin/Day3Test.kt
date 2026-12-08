@@ -1,3 +1,4 @@
+import day3.Day3
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 

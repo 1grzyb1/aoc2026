@@ -2,7 +2,7 @@ class Day2 : AocBase(2) {
 
     val pattern: String = "roygbv"
 
-    override fun part1(program: String): Int {
+    override fun part1(program: String): String {
         var result = 0
         var currPosition = 0
         for (char in program) {
@@ -16,10 +16,10 @@ class Day2 : AocBase(2) {
 
             currPosition = nextPosition
         }
-        return result
+        return result.toString()
     }
 
-    override fun part2(program: String): Int {
+    override fun part2(program: String): String {
         val results = mutableListOf<Int>()
         for (firstChar in pattern) {
             val order = getCharOrder(firstChar)
@@ -27,9 +27,9 @@ class Day2 : AocBase(2) {
             for (char in order) {
                 newProgram += char.toString().repeat(program.count { it == char })
             }
-            results.add(part1(newProgram))
+            results.add(part1(newProgram).toInt())
         }
-        return results.max()
+        return results.max().toString()
     }
 
     private fun getCharOrder(firstChar: Char): String {

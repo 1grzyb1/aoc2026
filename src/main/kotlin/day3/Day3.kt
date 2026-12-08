@@ -1,6 +1,11 @@
+package day3
+
+import AocBase
+import Grid
+
 class Day3 : AocBase(3) {
 
-    override fun part1(file: String): Int {
+    override fun part1(file: String): String {
         fun isSquare(grid: Grid<Char>, rightCorner: Pair<Int, Int>, leftCorner: Pair<Int, Int>): Boolean {
             val distance = rightCorner.first - leftCorner.first
             return grid.at(rightCorner.first, rightCorner.second + distance) == '#' &&
@@ -16,7 +21,7 @@ class Day3 : AocBase(3) {
         }
 
         var squares = 0
-        val grid = gridFromFile<Char>(3, file)
+        val grid = grid(file)
         for (y in 0 until grid.height) {
             for (x in 0 until grid.width) {
                 val char = grid.at(x, y)
@@ -27,11 +32,11 @@ class Day3 : AocBase(3) {
                 }
             }
         }
-        return squares
+        return squares.toString()
     }
 
 
-    override fun part2(file: String): Int {
+    override fun part2(file: String): String {
         fun isSquare(grid: Grid<Char>, rightCorner: Pair<Int, Int>, leftCorner: Pair<Int, Int>): Boolean {
             val xDistance = rightCorner.first - leftCorner.first
             val yDistance = rightCorner.second - leftCorner.second
@@ -61,8 +66,12 @@ class Day3 : AocBase(3) {
                 }
             }
         }
-        return squares
+        return squares.toString()
 
+    }
+
+    fun grid(file: String): Grid<Char> {
+        return gridFromFile<Char>(3, file)
     }
 
 }

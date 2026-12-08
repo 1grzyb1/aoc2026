@@ -1,9 +1,9 @@
 class Day5 : AocBase(5) {
-    override fun part1(input: String): Int {
+    override fun part1(input: String): String {
         val operations = input.split(" ").map { parseOperation(it) }
         val combinatations = generateCombinations(operations)
         val calculated = combinatations.map { calculate(it) }.toSet()
-        return calculated.sum()
+        return calculated.sum().toString()
     }
 
     fun calculatePreserving(operations: List<Operation>): Int{
@@ -57,11 +57,11 @@ class Day5 : AocBase(5) {
     }
 
 
-    override fun part2(input: String): Int {
+    override fun part2(input: String): String {
         val operations = input.split(" ").map { parseOperation(it) }
         var results = mutableListOf<Int>()
         press(operations[0], operations, results, 0)
-        return results.sum()
+        return results.sum().toString()
     }
 
     private fun press(operation: Operation, operations: List<Operation>, results: MutableList<Int>, result: Int) {

@@ -2,8 +2,8 @@ import kotlin.math.acos
 
 class Day4 : AocBase(4) {
 
-    override fun part1(input: String): Int {
-        return input.split("\n").sumOf { findCost(it) }
+    override fun part1(input: String): String {
+        return input.split("\n").sumOf { findCost(it) }.toString()
     }
 
     fun findCost(input: String): Int {
@@ -40,8 +40,8 @@ class Day4 : AocBase(4) {
         return String(allignedPattern)
     }
 
-    override fun part2(input: String): Int {
-        return findCost(input.split("\n").joinToString(""))
+    override fun part2(input: String): String {
+        return findCost(input.split("\n").joinToString("")).toString()
     }
 
 }

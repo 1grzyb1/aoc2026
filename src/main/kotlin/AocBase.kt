@@ -1,11 +1,11 @@
 open class AocBase(val day: Int) {
 
-    open fun part1(input: String): Int {
-        return 0
+    open fun part1(input: String): String {
+        return ""
     }
 
-    open fun part2(input: String): Int {
-        return 0
+    open fun part2(input: String): String {
+        return ""
     }
 
     fun readLines(file: String): List<String> {
