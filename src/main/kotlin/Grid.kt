@@ -1,5 +1,4 @@
-
-class Grid<T>(val grid: List<List<T>>) {
+class Grid<T>(val grid: MutableList<MutableList<T>>) {
 
     val width: Int = grid[0].size
     val height: Int = grid.size
@@ -7,10 +6,81 @@ class Grid<T>(val grid: List<List<T>>) {
     companion object {
     }
 
+    fun iterate(): Iterator<Cord> = iterator {
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                yield(Cord(x, y))
+            }
+        }
+    }
+
+
     fun at(x: Int, y: Int): T? {
         if (x < 0 || y < 0 || x >= width || y >= height) {
             return null
         }
         return grid[y][x]
     }
+
+    fun neighbours(c: Cord): Neighbours {
+        return Neighbours(
+            c,
+            mapOf(
+                Cord(c.x + 1, c.y) to at(c.x + 1, c.y),
+                Cord(c.x - 1, c.y) to at(c.x - 1, c.y),
+                Cord(c.x, c.y + 1) to at(c.x, c.y + 1),
+                Cord(c.x, c.y - 1) to at(c.x, c.y - 1)
+            ).filter { it.value != null })
+    }
+
+    fun set(x: Int, y: Int, t: T) {
+        grid[y][x] = t
+    }
+
+    fun print() {
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                print(at(x, y))
+            }
+            println()
+        }
+    }
+}
+
+data class Neighbours(val middle: Cord, val neighbours: Map<Cord, Any?>) {
+    fun get(direction: Direction): Neighbour {
+        val cord = cord(direction)
+        return Neighbour(cord + middle, neighbours[cord + middle])
+    }
+
+    private fun cord(direction: Direction): Cord {
+        val cord = when (direction) {
+            Direction.UP -> Cord(0, -1)
+            Direction.DOWN -> Cord(0, 1)
+            Direction.LEFT -> Cord(-1, 0)
+            Direction.RIGHT -> Cord(1, 0)
+        }
+        return cord
+    }
+}
+
+enum class Direction {
+    UP, DOWN, LEFT, RIGHT
+}
+
+data class Neighbour(val cord: Cord, val value: Any?)
+
+data class Cord(val x: Int, val y: Int) {
+    operator fun plus(c: Cord): Cord {
+        return Cord(x + c.x, y + c.y)
+    }
+
+    fun reverse(): Cord {
+        return Cord(-x, -y)
+    }
+
+    operator fun minus(b: Cord): Cord {
+        return Cord(x - b.x, y - b.y)
+    }
+
 }

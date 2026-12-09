@@ -14,8 +14,8 @@ open class AocBase(val day: Int) {
 
     fun <T> gridFromFile(day: Int, file: String): Grid<Char> {
         val lines = readLines(file)
-        val rows = mutableListOf<List<Char>>()
-        lines.forEach { rows.add(it.toList()) }
+        val rows = mutableListOf<MutableList<Char>>()
+        lines.forEach { rows.add(it.toMutableList()) }
         return Grid<Char>(rows)
     }
 

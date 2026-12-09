@@ -78,19 +78,6 @@ class Day7 : AocBase(7) {
     }
 }
 
-data class Cord(val x: Int, val y: Int) {
-    operator fun plus(c: Cord): Cord {
-        return Cord(x + c.x, y + c.y)
-    }
-
-    fun reverse(): Cord {
-        return Cord(-x, -y)
-    }
-
-    operator fun minus(b: Cord): Cord {
-        return Cord(x - b.x, y - b.y)
-    }
-}
 
 sealed class Instruction(open val place: String) {
 
