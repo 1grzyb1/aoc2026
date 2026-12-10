@@ -6,6 +6,8 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
     companion object {
     }
 
+    fun copy(): Grid<T> = Grid(grid.map { it.toMutableList() }.toMutableList())
+
     fun iterate(): Iterator<Cord> = iterator {
         for (y in 0 until height) {
             for (x in 0 until width) {
@@ -15,6 +17,9 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
     }
 
 
+    fun at(cord: Cord): T? {
+        return at(cord.x, cord.y)
+    }
     fun at(x: Int, y: Int): T? {
         if (x < 0 || y < 0 || x >= width || y >= height) {
             return null

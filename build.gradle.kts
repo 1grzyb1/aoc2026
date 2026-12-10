@@ -25,6 +25,8 @@ kotlin {
     jvmToolchain(25)
 }
 
+tasks.test { jvmArgs("-Xss1024m") }
+
 configurations.matching { it.name.endsWith("runtimeClasspath", ignoreCase = true) }.configureEach {
     val osName = System.getProperty("os.name").lowercase()
     val os = when {
