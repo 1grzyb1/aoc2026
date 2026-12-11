@@ -8,6 +8,10 @@ open class AocBase(val day: Int) {
         return ""
     }
 
+    fun readFile(file: String): String {
+        return object {}.javaClass.getResourceAsStream("/day${day}/${file}")!!.bufferedReader().readText()
+    }
+
     fun readLines(file: String): List<String> {
         return object {}.javaClass.getResourceAsStream("/day${day}/${file}")!!.bufferedReader().readAllLines()
     }
@@ -27,6 +31,14 @@ open class AocBase(val day: Int) {
                 sum *= element
             }
             return sum
+        }
+
+        fun Iterable<Long>.mult(): Long {
+            var result = 1L
+            for (element in this) {
+                result *= element
+            }
+            return result
         }
     }
 

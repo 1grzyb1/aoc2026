@@ -16,6 +16,18 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
         }
     }
 
+    fun find(item: T): List<Cord> {
+        val results = mutableListOf<Cord>()
+        for (y in 0 until height) {
+            for (x in 0 until width) {
+                if (at(x, y) == item) {
+                    results.add(Cord(x, y))
+                }
+            }
+        }
+        return results
+    }
+
 
     fun at(cord: Cord): T? {
         return at(cord.x, cord.y)
