@@ -4,6 +4,13 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
     val height: Int = grid.size
 
     companion object {
+        fun <T> empty(): Grid<T> {
+            return Grid(mutableListOf(mutableListOf()))
+        }
+
+        fun <T> empty(n: Int, empty: T): Grid<T> {
+            return Grid(MutableList(n) { MutableList(n) { empty } })
+        }
     }
 
     fun copy(): Grid<T> = Grid(grid.map { it.toMutableList() }.toMutableList())
@@ -32,6 +39,7 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
     fun at(cord: Cord): T? {
         return at(cord.x, cord.y)
     }
+
     fun at(x: Int, y: Int): T? {
         if (x < 0 || y < 0 || x >= width || y >= height) {
             return null
@@ -60,6 +68,33 @@ class Grid<T>(val grid: MutableList<MutableList<T>>) {
                 print(at(x, y))
             }
             println()
+        }
+    }
+
+    fun isAtEdge(c: Cord): Boolean {
+        val (x, y) = c
+        return x == 0 || y == 0 || x == width || y == height
+    }
+
+    fun edges(): List<Cord> {
+        val result = mutableListOf<Cord>()
+        for (y in 0 until height) {
+            result.add(Cord(0, y))
+            result.add(Cord(width, y))
+        }
+        for (x in 0 until width) {
+            result.add(Cord(x, 0))
+            result.add(Cord(x, height))
+        }
+        return result
+    }
+
+    fun middleOf(side: Day12.Side): Cord {
+        return when (side) {
+            Day12.Side.LEFT -> Cord(0, height/2)
+            Day12.Side.RIGHT -> Cord(width - 1, height / 2)
+            Day12.Side.TOP -> Cord(width/2, 0)
+            Day12.Side.BOTTOM -> Cord(width / 2, height - 1)
         }
     }
 }
